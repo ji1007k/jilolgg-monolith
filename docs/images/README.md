@@ -7,5 +7,5 @@
 | `schedule-week.png` | 모바일 주간 일정 화면 |
 | `match-list.png` | 일자별 경기 목록 팝업 (알림 버튼이 보이게) |
 
-폰에서 <https://jilolgg.up.railway.app/jikimi> 를 열어 캡처한 뒤 이 이름으로 저장한다.
+운영 서버(Railway)는 2026.12에 내렸으므로 로컬에서 앱을 띄워([로컬 실행 가이드](../local-setup.md)) <http://localhost:8080/jikimi> 를 브라우저 모바일 화면으로 열어 캡처한 뒤 이 이름으로 저장한다.
 가로 폭 280px로 표시되므로 원본은 그보다 크면 된다.

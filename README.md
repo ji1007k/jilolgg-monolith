@@ -11,9 +11,9 @@
 [![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)](https://redis.io/)
 [![Railway](https://img.shields.io/badge/Railway-0B0D0E?logo=railway&logoColor=white)](https://railway.app/)
 
-**[서비스 바로가기](https://jilolgg.up.railway.app/jikimi)** · [API 문서](https://jilolgg.up.railway.app/api/swagger-ui) · [트레이드오프 정리](docs/interview-tradeoffs.md)
+[로컬 실행 가이드](docs/local-setup.md) · [트레이드오프 정리](docs/interview-tradeoffs.md)
 
-개인 프로젝트 · 2025.02 ~ 진행 중 · 백엔드 중심
+개인 프로젝트 · 2025.02 ~ 2026.12 (운영 종료) · 백엔드 중심
 
 </div>
 

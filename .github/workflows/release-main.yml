@@ -68,6 +68,9 @@ jobs:
   deploy:
     name: "[CD] Railway 배포"
     needs: image-release
+    # 2026.12 Railway 운영 종료로 자동 배포를 끈다. 이미지 빌드·릴리스는 그대로 돈다.
+    # 다시 켜려면 저장소 Variables에 DEPLOY_ENABLED=true 를 추가한다(코드 수정 불필요).
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
 
     # 이미지 빌드와 같은 워크플로에 두고 needs로 묶는다.
     # 별도 워크플로 + workflow_run 으로 연결했더니 트리거 자체가 생성되지 않았다

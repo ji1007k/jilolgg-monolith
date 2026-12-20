@@ -165,6 +165,8 @@ cd frontend && npm run build
 - `.github/workflows/deploy-image.yml` — 배포 로직의 단일 진입점. 롤백도 여기로 한다(`workflow_dispatch`에 되돌릴 태그 입력).
 - `.github/workflows/release-tag.yml` — `v*` 태그 push 시 재빌드 없이 semver 태그를 추가하고 GitHub Release를 만든 뒤 배포한다.
 
+**2026.12 Railway 운영 종료로 자동 배포는 꺼져 있다.** `release-main.yml`·`release-tag.yml`의 `deploy` 잡은 저장소 Variables에 `DEPLOY_ENABLED=true`가 있을 때만 돈다. 이미지 빌드와 GitHub Release는 그대로 실행된다.
+
 **배포는 `:latest`가 아니라 커밋별 불변 태그로 고정한다.** `railway redeploy`는 서비스에 설정된 태그를 다시 당길 뿐이라, `:latest`로 두면 그 시점의 최신을 가져와 **재현도 롤백도 불가능하다**(Railway 문서: *"For tags without versions ... Railway redeploys the existing tag to pull the latest image digest"*). 그래서 Railway public GraphQL API의 `serviceInstanceUpdate`로 소스 이미지를 바꾼다 — CLI 4.16.1에는 이미지 태그를 바꾸는 명령이 없다.
 
 **`RAILWAY_API_TOKEN`은 account 또는 workspace 토큰이어야 한다.** 프로젝트 토큰으로는 읽기만 되고 `serviceInstanceUpdate`가 `Not Authorized`로 거절된다(실측).

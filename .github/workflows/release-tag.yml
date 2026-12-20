@@ -86,6 +86,9 @@ jobs:
   deploy:
     name: "[CD] Railway 배포"
     needs: retag
+    # 2026.12 Railway 운영 종료로 자동 배포를 끈다. 이미지 빌드·릴리스는 그대로 돈다.
+    # 다시 켜려면 저장소 Variables에 DEPLOY_ENABLED=true 를 추가한다(코드 수정 불필요).
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
     uses: ./.github/workflows/deploy-image.yml
     with:
       image_tag: ${{ needs.retag.outputs.image_tag }}
